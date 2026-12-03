@@ -18,8 +18,8 @@ services:
   api:
     build: ./campus-connect-api
     environment:
-      DATABASE_URL: postgresql://neondb_owner:npg_0BMoudc3XfAN@ep-steep-dawn-a1gwri91-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-      JWT_SECRET: 03c7d6c7d0d53ea4096b0e74075227e9c4a6293a133b61fb38bb41fd8ae22c12
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/campus_connect
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
       PORT: 3001
     ports:
       - '3002:3001'
@@ -39,7 +39,6 @@ services:
       - api
       - ml
 
-
   ml:
     build: ./ml-service
     environment:
@@ -57,7 +56,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
-
 
 volumes:
   db_data:
